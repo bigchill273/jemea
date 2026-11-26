@@ -1,99 +1,197 @@
-# Trello Clone - Next.js
+# Jeme'a
 
-A modern project management tool inspired by Trello, built with Next.js, Supabase, and Clerk. This full-stack application provides a comprehensive board experience with drag-and-drop functionality, real-time collaboration, and subscription-based features.
+> **Jeme'a** (from the Amharic word for *team* or *crew*) is a modern Kanban & sprint workspace built with Next.js 16, React 19, TypeScript, Tailwind CSS v4, and `@dnd-kit`. It combines a command-center analytics dashboard, interactive drag-and-drop boards, checklists, custom labels, board templates, task comments, undo history, and keyboard-first shortcuts in synchronized Light and Dark modes.
 
-## Demo
-
-- Live Preview: https://trello-clone-by-shan.vercel.app
+---
 
 ## Features
 
-### Core Functionality
-- **Kanban Board Management**: Create, edit, and organize boards with customizable colors and titles
-- **Drag & Drop Interface**: Intuitive task management with smooth drag-and-drop using @dnd-kit
-- **Column Management**: Create, edit, and delete columns to organize your workflow
-- **Task Management**: Add tasks with titles, descriptions, assignees, priorities, and due dates
-- **Real-time Updates**: Live synchronization of board changes across sessions
+### Workspace & Kanban Execution
+- **Command-Center Dashboard**: Real-time KPI cards, **Workflow Pulse** stage distribution chart, **Checklist Progress** completion gauge, quick-launch **Board Templates**, and **Priority Actions** queue.
+- **Drag-and-Drop Boards**: Reorder tasks within or across columns smoothly with `@dnd-kit`, customize board themes and column titles, and filter cards by priority, label, or due date.
+- **Subtasks & Checklists**: Break deliverables into trackable checklist items with live completion counts on cards and inside the task drawer.
+- **Custom Labels**: Create color-coded board labels, assign multiple tags per task, and filter boards around specific workstreams.
+- **Board Templates**: Bootstrap boards from 5 pre-configured workflows:
+  - **Standard Kanban** (`Free`)
+  - **Agile Sprint** (`Pro`)
+  - **Bug Triage** (`Pro`)
+  - **Product Launch** (`Enterprise`)
+  - **Content Calendar** (`Enterprise`)
+- **Task Comments**: Persistent per-card discussion threads inside the task detail dialog.
+- **Undo Last Action**: Bounded LIFO undo stack (`Ctrl+Z` / `Cmd+Z` or toolbar **Undo**) for card moves, task updates, and column changes.
+- **Keyboard Shortcuts**: Navigate and operate boards without leaving the keyboard (`?` to open the live reference modal).
+- **Light & Dark Themes**: Cool alabaster Light Mode and deep midnight navy Dark Mode powered by `next-themes` with instant `T` shortcut toggling.
 
-### Security & Data Protection
-- **Row Level Security (RLS)**: Database-level security ensuring users can only access their own data
-- **User Isolation**: Complete data separation between different user accounts
+---
 
-### User Experience
-- **Modern Authentication**: Secure sign-in/sign-up with Clerk integration
-- **Responsive Design**: Beautiful UI built with Tailwind CSS and Shadcn UI components
-- **Dashboard Overview**: Centralized view of all your boards with statistics
-- **Advanced Filtering**: Filter tasks by priority, assignee, and due dates
-- **Search Functionality**: Quick search across boards and tasks
+## Subscription Tiers & Feature Matrix
 
-### Subscription Features
-- **Free Tier**: Limited to 1 board for free users
-- **Premium Plans**: Unlimited boards and advanced features via Clerk's pricing integration
-- **Upgrade Prompts**: Seamless upgrade flow for free users
+Feature limits and capabilities scale across **Free**, **Pro**, and **Enterprise** plans (defined in [`lib/plans.ts`](lib/plans.ts) and switchable live from `/pricing`):
 
-### Technical Features
-- **TypeScript**: Full type safety throughout the application
-- **Server-Side Rendering**: Optimized performance with Next.js 16
-- **Database Integration**: Supabase for real-time data management
-- **Component Architecture**: Modular, reusable components with feature-based organization
+| Capability | Free (`$0/mo`) | Pro (`$9.99/mo`) | Enterprise (`$29.99/mo`) |
+| :--- | :--- | :--- | :--- |
+| **Active Boards** | 1 board | Unlimited | Unlimited |
+| **Subtasks & Checklists** | Up to 3 per task | Unlimited | Unlimited |
+| **Custom Labels** | Locked | Up to 5 per board | Unlimited |
+| **Board Templates** | Standard Kanban (1) | Starter (3 templates) | All 5 templates |
+| **Task Comments** | Locked | Enabled | Enabled |
+| **Undo Last Action** | Locked | 1-step Undo (`Ctrl+Z`) | 20-step Undo history |
+| **Keyboard Shortcuts** | Basic (`?`, `N`, `F`, `T`) | Full Board (`L`, `Ctrl+Z`, `1–3`) | Power Nav (`G+D`, `G+P`) |
+
+---
+
+## Keyboard Shortcuts
+
+| Shortcut | Action | Minimum Plan |
+| :--- | :--- | :--- |
+| `?` | Open keyboard shortcuts reference | Free |
+| `T` | Toggle Light / Dark mode | Free |
+| `N` | Create new task (board) or board (dashboard) | Free |
+| `F` | Open filter panel | Free |
+| `Esc` | Close open dialog | Free |
+| `Ctrl + Z` | Undo last board action | Pro |
+| `L` | Manage custom board labels | Pro |
+| `1` – `3` | Filter by Low / Medium / High priority | Pro |
+| `G` then `D` | Jump to Dashboard | Enterprise |
+| `G` then `P` | Jump to Plans & Pricing | Enterprise |
+
+---
 
 ## Screenshots
 
-![Home](https://i.ibb.co/b5HDBpvn/trello-clone-home.png)
-- Modern landing page with feature highlights
+### Landing Page (Light Mode)
+![Jeme'a Home Page](docs/screenshots/home-light.png)
 
-![Sign Up](https://i.ibb.co/HTGNY3gj/trello-clone-signup.png)
-- User registration with Clerk
+### Command-Center Dashboard (Dark Mode)
+![Jeme'a Dashboard Dark Mode](docs/screenshots/dashboard-dark.png)
 
-![Dashboard](https://i.ibb.co/d03BSbpJ/trello-clone-dashboard.png)
-- User dashboard with board overview and statistics
+### Command-Center Dashboard (Light Mode)
+![Jeme'a Dashboard Light Mode](docs/screenshots/dashboard-light.png)
 
-![Filters](https://i.ibb.co/5gk56gKV/trello-clone-dropdown.png)
-- Filter Dropdown on Dashboard Page
+### Interactive Kanban Board (Dark Mode)
+![Jeme'a Kanban Board](docs/screenshots/board-dark.png)
 
-![Board](https://i.ibb.co/sJK02cFR/trello-clone-edit-board.png)
-- Interactive kanban board with drag-and-drop functionality
+### Plans & Feature Tiers
+![Jeme'a Pricing & Feature Matrix](docs/screenshots/pricing-dark.png)
 
-![Pricing](https://i.ibb.co/ZpRsPFRL/trello-clone-pricing.png)
-- Subscription plans and pricing options
+---
+
+## Project File Structure
+
+```text
+.
+├── app/
+│   ├── (auth)/
+│   │   ├── sign-in/[[...sign-in]]/page.tsx   # Sign-in route
+│   │   └── sign-up/[[...sign-up]]/page.tsx   # Sign-up route
+│   ├── boards/[id]/page.tsx                  # Interactive Kanban board page
+│   ├── dashboard/
+│   │   ├── layout.tsx                        # Plan context wrapper for dashboard
+│   │   └── page.tsx                          # Command-center dashboard page
+│   ├── pricing/page.tsx                      # Subscription tiers & comparison matrix
+│   ├── apple-icon.png                        # Jeme'a Apple touch icon (180x180)
+│   ├── favicon.ico                           # Jeme'a multi-resolution favicon
+│   ├── icon.png                              # Jeme'a app icon (64x64)
+│   ├── globals.css                           # Tailwind v4 & Light/Dark design tokens
+│   ├── layout.tsx                            # Root metadata, fonts, and providers
+│   ├── not-found.tsx                         # Custom 404 route
+│   └── page.tsx                              # Public landing page
+├── components/
+│   ├── common/
+│   │   ├── BaseDialog.tsx                    # Reusable Radix dialog wrapper
+│   │   ├── Error.tsx                         # Error state display
+│   │   ├── JemeaLogo.tsx                     # Brand emblem & Jeme'a wordmark
+│   │   ├── KeyboardShortcutsDialog.tsx       # Plan-aware shortcuts reference modal
+│   │   └── ThemeToggle.tsx                   # Light / Dark mode switcher
+│   ├── layout/
+│   │   ├── Footer.tsx                        # Public footer
+│   │   ├── Navbar.tsx                        # Top navigation bar
+│   │   └── WorkspaceShell.tsx                # Sidebar + header command shell & hotkeys
+│   ├── page-partial/
+│   │   ├── home/                             # Landing hero, features, pricing, CTA
+│   │   └── not-found/                        # 404 view partial
+│   ├── skeletons/                            # Loading skeletons for boards & stats
+│   └── ui/                                   # Base UI primitives (button, card, dialog, etc.)
+├── docs/
+│   └── screenshots/                          # App screenshots referenced in README
+├── features/
+│   ├── auth/components/                      # AuthForm, Login, SignUp views
+│   ├── boards/
+│   │   ├── components/                       # Board, Columns, SortableTask, TaskDetailDialog,
+│   │   │                                     # ManageLabelsDialog, FilterDialog, CRUD dialogs
+│   │   ├── constants/                        # Color & priority constants
+│   │   ├── hooks/useBoard.ts                 # Board state, DnD, labels, checklists, undo
+│   │   └── utils/                            # Priority badge & column helpers
+│   ├── dashboard/
+│   │   ├── components/                       # Dashboard, StatsSection, BoardsSection,
+│   │   │                                     # CreateBoardDialog, UpgradeDialog, FilterDialog
+│   │   ├── contexts/PlanContext.tsx          # Active plan state & capability checks
+│   │   └── hooks/                            # useBoards & usePlan hooks
+│   └── pricing/components/Pricing.tsx        # Interactive plan switcher & feature matrix
+├── lib/
+│   ├── board-history.ts                      # Bounded LIFO undo history stack
+│   ├── features.test.ts                      # Unit tests for plans, templates, undo, metrics
+│   ├── plans.ts                              # Free / Pro / Enterprise limits & helpers
+│   ├── services.ts                           # Local workspace store & board/task data service
+│   ├── supabase/                             # Data models & Supabase server helper
+│   ├── templates.ts                          # 5 pre-built board templates
+│   ├── utils.ts                              # Classname merge utility
+│   └── workspace-metrics.ts                  # Dashboard KPI, pulse, and checklist aggregators
+├── providers/
+│   ├── AuthProvider.tsx                      # Local session & plan state provider
+│   ├── SupabaseProvider.tsx                  # Workspace data context provider
+│   └── ThemeProvider.tsx                     # next-themes Light/Dark theme provider
+├── public/
+│   └── favicon.ico                           # Public favicon fallback matching Jeme'a logo
+├── .env.example                              # Optional Clerk & Supabase environment variables
+├── next.config.ts                            # Next.js configuration
+├── package.json                              # Scripts & dependencies
+└── tsconfig.json                             # TypeScript configuration
+```
+
+---
+
+## Tech Stack
+
+- **Framework**: [Next.js 16](https://nextjs.org/) (App Router, Turbopack) & [React 19](https://react.dev/)
+- **Language**: [TypeScript 5](https://www.typescriptlang.org/)
+- **Styling**: [Tailwind CSS v4](https://tailwindcss.com/) & `tw-animate-css`
+- **Drag & Drop**: [`@dnd-kit/core`](https://dndkit.com/) & `@dnd-kit/sortable`
+- **UI Primitives & Icons**: [Radix UI](https://www.radix-ui.com/), [Lucide React](https://lucide.dev/), and [`next-themes`](https://github.com/pacocoursey/next-themes)
+- **Auth & Persistence**: Local browser workspace persistence out of the box, with optional [Clerk](https://clerk.com/) and [Supabase](https://supabase.com/) configuration
+
+---
 
 ## Run Locally
 
-Clone the project
+### Prerequisites
+- **Node.js** `20.9.0` or newer
 
-```bash
-git clone https://github.com/Mshandev/Trello-Clone.git
-```
-
-Go to the project directory
-
-```bash
-cd trello-clone
-```
-
-Install dependencies
+### 1. Install dependencies
 
 ```bash
 npm install
 ```
 
-Next.js 16 requires Node.js 20.9.0 or newer.
+### 2. Configure environment variables (optional)
 
-Setup Environment Variables
+Jeme'a runs immediately in local workspace mode with pre-seeded demo boards, subtasks, labels, comments, and live plan switching. If you connect external Clerk/Supabase services, copy `.env.example` to `.env.local`:
 
-Create a `.env` file in the root folder and add the following variables:
-
-```env
-# Clerk Authentication
-NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY=your_clerk_publishable_key
-CLERK_SECRET_KEY=your_clerk_secret_key
-
-# Supabase Database
-NEXT_PUBLIC_SUPABASE_URL=your_supabase_url
-NEXT_PUBLIC_SUPABASE__PUBLISHABLE_KEY=your_supabase_publishable_key
+```bash
+cp .env.example .env.local
 ```
 
-Start the development server
+```env
+# Clerk Authentication (optional - mocked locally if unset)
+NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY=
+CLERK_SECRET_KEY=
+
+# Supabase Database (optional - mocked locally if unset)
+NEXT_PUBLIC_SUPABASE_URL=
+NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY=
+```
+
+### 3. Start the development server
 
 ```bash
 npm run dev
@@ -101,35 +199,14 @@ npm run dev
 
 Open [http://localhost:3000](http://localhost:3000) in your browser.
 
-## Tech Stack
+---
 
-### Frontend
-- **[Next.js 16](https://nextjs.org/)** - React framework with App Router
-- **[TypeScript](https://www.typescriptlang.org/)** - Type-safe JavaScript
-- **[Tailwind CSS](https://tailwindcss.com/)** - Utility-first CSS framework
-- **[Shadcn UI](https://ui.shadcn.com/)** - Beautiful, accessible components
-- **[Lucide React](https://lucide.dev/)** - Icon library
+## Available Scripts
 
-### Backend & Database
-- **[Supabase](https://supabase.com/)** - Backend-as-a-Service with PostgreSQL
-- **[Clerk](https://clerk.com/)** - Authentication and user management
-
-### Drag & Drop
-- **[@dnd-kit](https://dndkit.com/)** - Modern drag-and-drop toolkit for React
-
-### Development Tools
-- **[ESLint](https://eslint.org/)** - Code linting
-- **[PostCSS](https://postcss.org/)** - CSS processing
-
-## Deployment
-
-The application is deployed on Vercel.
-
-## Contributing
-
-Contributions are always welcome!
-Just raise an issue, and we will discuss it.
-
-## Feedback
-
-If you have any feedback, please reach out to me [here](https://www.linkedin.com/in/muhammad-shan-full-stack-developer/)
+| Command | Description |
+| :--- | :--- |
+| `npm run dev` | Start the Next.js development server on port `3000` |
+| `npm run build` | Build the production bundle with Turbopack |
+| `npm run start` | Start the production server |
+| `npm run lint` | Run ESLint across the codebase |
+| `npx tsx --test lib/features.test.ts` | Run unit tests for plans, templates, undo stack, and dashboard metrics |
